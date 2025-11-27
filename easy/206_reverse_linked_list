@@ -1,0 +1,12 @@
+#Problem 206: Reverse Linked List
+#O(n)
+class Solution(object):
+    def reverseList(self, head):
+        currentNode = head
+        previous = None
+        while currentNode:
+            nextNode = currentNode.next
+            currentNode.next = previous
+            previous = currentNode
+            currentNode = nextNode
+        return previous
